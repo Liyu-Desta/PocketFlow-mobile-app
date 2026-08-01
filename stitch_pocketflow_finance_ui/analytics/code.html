@@ -1,0 +1,292 @@
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-fixed": "#341100", "on-background": "#111c2d", "on-surface": "#111c2d", "outline-variant": "#c7c4d8", "secondary-fixed": "#6ffbbe", "on-primary-fixed-variant": "#3323cc", "on-secondary-fixed-variant": "#005236", "inverse-primary": "#c3c0ff", "outline": "#777587", "on-primary-container": "#dad7ff", "primary-fixed": "#e2dfff", "on-primary": "#ffffff", "on-secondary-container": "#00714d", "secondary-fixed-dim": "#4edea3", "on-secondary-fixed": "#002113", "primary-container": "#4f46e5", "on-primary-fixed": "#0f0069", "tertiary-container": "#a04500", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#c3c0ff", "surface-variant": "#d8e3fb", "tertiary-fixed-dim": "#ffb690", "on-secondary": "#ffffff", "inverse-on-surface": "#ecf1ff", "tertiary-fixed": "#ffdbca", "tertiary": "#7b3300", "secondary": "#006c49", "on-tertiary-fixed-variant": "#783200", "surface-bright": "#f9f9ff", "on-error-container": "#93000a", "surface-container-high": "#dee8ff", "primary": "#3525cd", "surface-container-highest": "#d8e3fb", "inverse-surface": "#263143", "background": "#f9f9ff", "on-surface-variant": "#464555", "secondary-container": "#6cf8bb", "error": "#ba1a1a", "surface-container-low": "#f0f3ff", "surface": "#f9f9ff", "on-tertiary-container": "#ffd2bd", "on-error": "#ffffff", "surface-container": "#e7eeff", "surface-tint": "#4d44e3" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px", "card": "20px" }, "spacing": { "lg": "24px", "xs": "4px", "base": "4px", "md": "16px", "xl": "32px", "container-padding": "20px", "sm": "8px", "gutter": "16px" }, "fontFamily": { "display-lg": ["Inter"], "title-lg": ["Inter"], "headline-lg-mobile": ["Inter"], "label-lg": ["Inter"], "headline-lg": ["Inter"], "label-md": ["Inter"], "body-lg": ["Inter"], "body-md": ["Inter"] } } } }</script><style>@layer base { body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: contain; } .pt-safe { padding-top: env(safe-area-inset-top); } .pb-safe { padding-bottom: env(safe-area-inset-bottom); } .no-scrollbar::-webkit-scrollbar { display: none; } } .active-pill { position: relative; } .active-pill::after { content: ''; position: absolute; top: -4px; left: 50%; transform: translateX(-50%); width: 64px; height: 32px; background: currentColor; opacity: 0.12; border-radius: 16px; z-index: -1; }</style></head><body class="bg-background font-body-md text-on-background"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-container-padding flex items-center justify-between"><div class="flex items-center gap-sm"><img alt="PocketFlow Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU6bGPK_CPny74sKD0HQpTRWnUkhrOHvNeb6h5Wm1q_V18Yz50J-0BTBGT_iHxrMHOxSjta78tfzqYQNJZGzkJnLBy-WX_y2f3kvUgla1U5q9sOzjQtVWCqf-p5nIqGRCHt4GDONFpQEjd_qzVZ1emTDWPSnsYNVFeyDrHf7kJba2y2mDAGG8zJQbwQyCnjjHAmV6mNxlhyOp7hd-0f8bd91mZzWI407OYeVi6uQKYIsSnLl2l6NU_Sg"/><span class="font-title-lg text-title-lg text-on-surface">PocketFlow</span></div><div class="flex items-center gap-md"><span class="hidden xs:block font-label-lg text-label-lg text-on-surface-variant">Analytics</span><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqQFBG-Dn7YEb_3rB-Z5yC8lQGaYYaRQqymy57qECxiY63mywxs4LYk8tb3QfB7N_oA4P7-HUboQxCoklTHRQoC9kSvuOIomH3M-LGyi_uBgilTRfHQ5F3nnG-UvsBlo365uCy7r0zMw0Vz4iL0z2rCDUsmIb2W0PgfL4KvT09NZQJOf01yE16EGEduJulzGZZjdoPSK3aEU3mdP2KP4Oaoc0EJwM8r_lwti1PiVDOMVxSEhddayDCUQ"/></div></div></header><main class="relative min-h-screen pt-16 pb-[100px] px-container-padding bg-surface"><div class="flex flex-col w-full gap-lg">
+<!-- Header Stats Summary -->
+<div class="flex flex-col gap-md">
+<div class="flex items-end justify-between">
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Total Spending</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">$2,450.00</span>
+</div>
+<div class="flex items-center gap-xs text-secondary font-label-lg text-label-lg bg-secondary-container/30 px-sm py-1 rounded-full">
+<span class="material-symbols-outlined text-[16px]">trending_down</span>
+<span>12% vs last month</span>
+</div>
+</div>
+<!-- Filter Chips -->
+<div class="flex gap-sm overflow-x-auto no-scrollbar pb-xs">
+<button class="filter-chip flex-none px-md py-sm bg-primary text-on-primary rounded-full font-label-lg text-label-lg shadow-sm transition-all active:scale-95" data-active="true">
+                This Month
+            </button>
+<button class="filter-chip flex-none px-md py-sm bg-surface-container-high text-on-surface-variant rounded-full font-label-lg text-label-lg hover:bg-surface-container-highest transition-all active:scale-95" data-active="false">
+                Last 3 Months
+            </button>
+<button class="filter-chip flex-none px-md py-sm bg-surface-container-high text-on-surface-variant rounded-full font-label-lg text-label-lg hover:bg-surface-container-highest transition-all active:scale-95" data-active="false">
+                This Year
+            </button>
+</div>
+</div>
+<!-- Spending Breakdown (Pie Chart) -->
+<div class="bg-surface-container-low p-md rounded-card shadow-sm flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<h3 class="font-title-lg text-title-lg text-on-surface">Expense Breakdown</h3>
+<span class="material-symbols-outlined text-on-surface-variant">pie_chart</span>
+</div>
+<div class="flex items-center gap-lg py-sm">
+<!-- Simple Inline SVG Pie Chart -->
+<div class="relative w-32 h-32 flex-none">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<!-- Food 40% -->
+<circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#3525cd" stroke-dasharray="40 60" stroke-dashoffset="0" stroke-width="4"></circle>
+<!-- Housing 30% -->
+<circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#006c49" stroke-dasharray="30 70" stroke-dashoffset="-40" stroke-width="4"></circle>
+<!-- Entertainment 15% -->
+<circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#7b3300" stroke-dasharray="15 85" stroke-dashoffset="-70" stroke-width="4"></circle>
+<!-- Other 15% -->
+<circle cx="18" cy="18" fill="transparent" r="15.9" stroke="#777587" stroke-dasharray="15 85" stroke-dashoffset="-85" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-20 h-20 bg-surface-container-low rounded-full flex flex-col items-center justify-center">
+<span class="font-label-md text-label-md text-on-surface-variant">Top</span>
+<span class="font-title-lg text-title-lg text-primary">Food</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-sm flex-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-body-md text-body-md text-on-surface-variant">Food</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">40%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="font-body-md text-body-md text-on-surface-variant">Housing</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">30%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="font-body-md text-body-md text-on-surface-variant">Fun</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">15%</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-outline"></div>
+<span class="font-body-md text-body-md text-on-surface-variant">Other</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface">15%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Monthly Trend (Bar Chart) -->
+<div class="bg-surface-container-low p-md rounded-card shadow-sm flex flex-col gap-md">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<h3 class="font-title-lg text-title-lg text-on-surface">Income vs Expenses</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">Last 6 Months</span>
+</div>
+<div class="flex gap-md items-center">
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-primary-container"></div>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">In</span>
+</div>
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-[10px] uppercase font-bold text-on-surface-variant">Out</span>
+</div>
+</div>
+</div>
+<div class="h-40 flex items-end justify-between px-xs pt-md">
+<!-- Bar Groups -->
+<div class="flex flex-col items-center gap-sm group">
+<div class="flex items-end gap-[2px] h-32">
+<div class="w-3 bg-primary-container rounded-t-sm h-[70%] transition-all group-hover:opacity-80"></div>
+<div class="w-3 bg-primary rounded-t-sm h-[50%] transition-all group-hover:opacity-80"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Mar</span>
+</div>
+<div class="flex flex-col items-center gap-sm group">
+<div class="flex items-end gap-[2px] h-32">
+<div class="w-3 bg-primary-container rounded-t-sm h-[85%] transition-all group-hover:opacity-80"></div>
+<div class="w-3 bg-primary rounded-t-sm h-[60%] transition-all group-hover:opacity-80"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Apr</span>
+</div>
+<div class="flex flex-col items-center gap-sm group">
+<div class="flex items-end gap-[2px] h-32">
+<div class="w-3 bg-primary-container rounded-t-sm h-[75%] transition-all group-hover:opacity-80"></div>
+<div class="w-3 bg-primary rounded-t-sm h-[40%] transition-all group-hover:opacity-80"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">May</span>
+</div>
+<div class="flex flex-col items-center gap-sm group">
+<div class="flex items-end gap-[2px] h-32">
+<div class="w-3 bg-primary-container rounded-t-sm h-[90%] transition-all group-hover:opacity-80"></div>
+<div class="w-3 bg-primary rounded-t-sm h-[65%] transition-all group-hover:opacity-80"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Jun</span>
+</div>
+<div class="flex flex-col items-center gap-sm group">
+<div class="flex items-end gap-[2px] h-32">
+<div class="w-3 bg-primary-container rounded-t-sm h-[80%] transition-all group-hover:opacity-80"></div>
+<div class="w-3 bg-primary rounded-t-sm h-[45%] transition-all group-hover:opacity-80"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Jul</span>
+</div>
+<div class="flex flex-col items-center gap-sm group">
+<div class="flex items-end gap-[2px] h-32">
+<div class="w-3 bg-primary-container rounded-t-sm h-[95%] transition-all group-hover:opacity-80"></div>
+<div class="w-3 bg-primary rounded-t-sm h-[70%] transition-all group-hover:opacity-80"></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Aug</span>
+</div>
+</div>
+</div>
+<!-- Top Categories List -->
+<div class="flex flex-col gap-md mb-lg">
+<h3 class="font-title-lg text-title-lg text-on-surface px-xs">Top Categories</h3>
+<div class="flex flex-col gap-sm">
+<!-- Category Item 1 -->
+<div class="flex items-center gap-md bg-surface-container p-md rounded-xl hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<span class="font-body-lg text-body-lg text-on-surface truncate">Food &amp; Dining</span>
+<div class="w-full bg-on-surface/5 h-1.5 rounded-full mt-xs overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 80%"></div>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-lg text-label-lg text-on-surface">$800.00</span>
+<span class="font-label-md text-label-md text-on-surface-variant">12 visits</span>
+</div>
+</div>
+<!-- Category Item 2 -->
+<div class="flex items-center gap-md bg-surface-container p-md rounded-xl hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">home</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<span class="font-body-lg text-body-lg text-on-surface truncate">Housing &amp; Rent</span>
+<div class="w-full bg-on-surface/5 h-1.5 rounded-full mt-xs overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 60%"></div>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-lg text-label-lg text-on-surface">$600.00</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Monthly</span>
+</div>
+</div>
+<!-- Category Item 3 -->
+<div class="flex items-center gap-md bg-surface-container p-md rounded-xl hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-tertiary/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">movie</span>
+</div>
+<div class="flex flex-col flex-1 min-w-0">
+<span class="font-body-lg text-body-lg text-on-surface truncate">Entertainment</span>
+<div class="w-full bg-on-surface/5 h-1.5 rounded-full mt-xs overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 35%"></div>
+</div>
+</div>
+<div class="flex flex-col items-end">
+<span class="font-label-lg text-label-lg text-on-surface">$320.00</span>
+<span class="font-label-md text-label-md text-on-surface-variant">4 events</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State Micro-interaction Mockup -->
+<div class="mt-xl p-xl flex flex-col items-center justify-center text-center gap-md border-2 border-dashed border-outline-variant rounded-card opacity-60 hover:opacity-100 transition-opacity cursor-pointer" id="empty-state-trigger">
+<div class="w-16 h-16 bg-surface-container-high rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary scale-125">add_chart</span>
+</div>
+<div class="flex flex-col gap-xs">
+<p class="font-title-lg text-title-lg text-on-surface">Generate Custom Report</p>
+<p class="font-body-md text-body-md text-on-surface-variant px-md">Deep dive into your spending habits with AI-powered insights.</p>
+</div>
+</div>
+</div>
+<script>
+    // Micro-interaction for filter chips
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            document.querySelectorAll('.filter-chip').forEach(c => {
+                c.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+                c.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+            });
+            chip.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+            chip.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+        });
+    });
+
+    // Particle effect for "Generate Custom Report" click
+    document.getElementById('empty-state-trigger').addEventListener('click', function(e) {
+        const rect = this.getBoundingClientRect();
+        for (let i = 0; i < 8; i++) {
+            const dot = document.createElement('div');
+            dot.style.position = 'fixed';
+            dot.style.width = '8px';
+            dot.style.height = '8px';
+            dot.style.borderRadius = '50%';
+            dot.style.backgroundColor = '#3525cd';
+            dot.style.left = (e.clientX) + 'px';
+            dot.style.top = (e.clientY) + 'px';
+            dot.style.pointerEvents = 'none';
+            dot.style.zIndex = '9999';
+            document.body.appendChild(dot);
+
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = 2 + Math.random() * 4;
+            const vx = Math.cos(angle) * velocity;
+            const vy = Math.sin(angle) * velocity;
+            
+            let opacity = 1;
+            let posX = e.clientX;
+            let posY = e.clientY;
+
+            const animate = () => {
+                posX += vx;
+                posY += vy;
+                opacity -= 0.02;
+                dot.style.left = posX + 'px';
+                dot.style.top = posY + 'px';
+                dot.style.opacity = opacity;
+
+                if (opacity > 0) {
+                    requestAnimationFrame(animate);
+                } else {
+                    dot.remove();
+                }
+            };
+            requestAnimationFrame(animate);
+        }
+        
+        // Simple scale pop effect
+        this.style.transform = 'scale(0.98)';
+        setTimeout(() => this.style.transform = 'scale(1)', 100);
+    });
+</script>
+<style>
+    /* Custom scrollbar hiding for clean bento feel */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    
+    /* Animation for the bar charts on load */
+    @keyframes growUp {
+        from { height: 0; }
+    }
+    .h-32 div {
+        animation: growUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+</style></main><nav class="fixed bottom-0 w-full z-50 bg-surface/80 backdrop-blur-xl pb-safe shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-4"><a class="flex flex-col items-center justify-center gap-1 w-16 text-on-surface-variant hover:text-primary transition-colors" data-path="home" href="#"><span class="material-symbols-outlined">home</span><span class="font-label-md text-label-md">Home</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-1 w-16 transition-colors text-primary font-bold" data-path="analytics" href="#"><span class="material-symbols-outlined">insights</span><span class="font-label-md text-label-md">Analytics</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 text-on-surface-variant hover:text-primary transition-colors" data-path="budgets" href="#"><span class="material-symbols-outlined">account_balance_wallet</span><span class="font-label-md text-label-md">Budgets</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 text-on-surface-variant hover:text-primary transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined">settings</span><span class="font-label-md text-label-md">Settings</span></a></div></nav></body></html>

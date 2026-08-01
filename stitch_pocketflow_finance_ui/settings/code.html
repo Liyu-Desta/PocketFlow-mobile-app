@@ -1,0 +1,149 @@
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-fixed": "#341100", "on-background": "#111c2d", "on-surface": "#111c2d", "outline-variant": "#c7c4d8", "secondary-fixed": "#6ffbbe", "on-primary-fixed-variant": "#3323cc", "on-secondary-fixed-variant": "#005236", "inverse-primary": "#c3c0ff", "outline": "#777587", "on-primary-container": "#dad7ff", "primary-fixed": "#e2dfff", "on-primary": "#ffffff", "on-secondary-container": "#00714d", "secondary-fixed-dim": "#4edea3", "on-secondary-fixed": "#002113", "primary-container": "#4f46e5", "on-primary-fixed": "#0f0069", "tertiary-container": "#a04500", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#c3c0ff", "surface-variant": "#d8e3fb", "tertiary-fixed-dim": "#ffb690", "on-secondary": "#ffffff", "inverse-on-surface": "#ecf1ff", "tertiary-fixed": "#ffdbca", "tertiary": "#7b3300", "secondary": "#006c49", "on-tertiary-fixed-variant": "#783200", "surface-bright": "#f9f9ff", "on-error-container": "#93000a", "surface-container-high": "#dee8ff", "primary": "#3525cd", "surface-container-highest": "#d8e3fb", "inverse-surface": "#263143", "background": "#f9f9ff", "on-surface-variant": "#464555", "secondary-container": "#6cf8bb", "error": "#ba1a1a", "surface-container-low": "#f0f3ff", "surface": "#f9f9ff", "on-tertiary-container": "#ffd2bd", "on-error": "#ffffff", "surface-container": "#e7eeff", "surface-tint": "#4d44e3" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px", "card": "20px" }, "spacing": { "lg": "24px", "xs": "4px", "base": "4px", "md": "16px", "xl": "32px", "container-padding": "20px", "sm": "8px", "gutter": "16px" }, "fontFamily": { "display-lg": ["Inter"], "title-lg": ["Inter"], "headline-lg-mobile": ["Inter"], "label-lg": ["Inter"], "headline-lg": ["Inter"], "label-md": ["Inter"], "body-lg": ["Inter"], "body-md": ["Inter"] } } } }</script><style>@layer base { body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: contain; } .pt-safe { padding-top: env(safe-area-inset-top); } .pb-safe { padding-bottom: env(safe-area-inset-bottom); } .no-scrollbar::-webkit-scrollbar { display: none; } } .active-pill { position: relative; } .active-pill::after { content: ''; position: absolute; top: -4px; left: 50%; transform: translateX(-50%); width: 64px; height: 32px; background: currentColor; opacity: 0.12; border-radius: 16px; z-index: -1; }</style></head><body class="bg-background font-body-md text-on-background"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-container-padding flex items-center justify-between"><div class="flex items-center gap-sm"><img alt="PocketFlow Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU6bGPK_CPny74sKD0HQpTRWnUkhrOHvNeb6h5Wm1q_V18Yz50J-0BTBGT_iHxrMHOxSjta78tfzqYQNJZGzkJnLBy-WX_y2f3kvUgla1U5q9sOzjQtVWCqf-p5nIqGRCHt4GDONFpQEjd_qzVZ1emTDWPSnsYNVFeyDrHf7kJba2y2mDAGG8zJQbwQyCnjjHAmV6mNxlhyOp7hd-0f8bd91mZzWI407OYeVi6uQKYIsSnLl2l6NU_Sg"/><span class="font-title-lg text-title-lg text-on-surface">PocketFlow</span></div><div class="flex items-center gap-md"><span class="hidden xs:block font-label-lg text-label-lg text-on-surface-variant">Settings</span><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqQFBG-Dn7YEb_3rB-Z5yC8lQGaYYaRQqymy57qECxiY63mywxs4LYk8tb3QfB7N_oA4P7-HUboQxCoklTHRQoC9kSvuOIomH3M-LGyi_uBgilTRfHQ5F3nnG-UvsBlo365uCy7r0zMw0Vz4iL0z2rCDUsmIb2W0PgfL4KvT09NZQJOf01yE16EGEduJulzGZZjdoPSK3aEU3mdP2KP4Oaoc0EJwM8r_lwti1PiVDOMVxSEhddayDCUQ"/></div></div></header><main class="relative min-h-screen pt-16 pb-[100px] px-container-padding bg-surface"><div class="flex flex-col w-full gap-lg">
+<!-- Profile Header Section -->
+<div class="relative overflow-hidden bg-primary-container rounded-card p-xl flex items-center gap-md shadow-sm">
+<div class="absolute top-0 right-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-[120px] rotate-12">settings</span>
+</div>
+<div class="relative z-10 w-16 h-16 rounded-full border-2 border-on-primary-container/20 p-1">
+<img class="w-full h-full rounded-full object-cover shadow-md" data-alt="A professional and friendly headshot of Alex Rivera, a 30-year-old Hispanic male with a warm smile, wearing a modern blue linen shirt. The background is a soft, out-of-focus modern office with lush green plants. High-end portrait photography style, soft natural lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_lcBrTe2BakXmj-q0fsqF-yvHKcFLB4eZ0ihmxmCdE-INtNQUoZUpAPryriQ7RXnmvX3F73DIDLVP8NGVw53B1DhhOHTgLlt6APgqgh0F1jflkRHcjaxBm2afbb_bwhZpwrn4sGOu1zhVqY-J-fxgN-qGGPI2wegyRD7jwhsfWRrMb7YMcQhW6wtA8wdnLwaYG7w3HvE7lfYX2uqEyKsEbrXwHxOBXXdeZ_0tKbu3h45psVMyYWSQPg"/>
+</div>
+<div class="relative z-10 flex flex-col">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-primary-container">Alex Rivera</span>
+<span class="font-body-md text-body-md text-on-primary-container/80">alex@example.com</span>
+</div>
+</div>
+<!-- Main Settings List -->
+<div class="flex flex-col gap-sm">
+<span class="px-base font-label-lg text-label-lg text-primary uppercase tracking-wider mb-xs">Preferences</span>
+<div class="bg-surface-container-low rounded-card overflow-hidden shadow-sm">
+<!-- Dark Mode Toggle -->
+<label class="flex items-center justify-between p-md active:bg-surface-container-high transition-colors cursor-pointer border-b border-outline-variant/30">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">dark_mode</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Dark Mode</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" id="dark-mode-toggle" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</label>
+<!-- Primary Currency -->
+<div class="flex items-center justify-between p-md active:bg-surface-container-high transition-colors cursor-pointer border-b border-outline-variant/30">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg text-on-surface">Primary Currency</span>
+<span class="font-label-md text-label-md text-on-surface-variant">USD - US Dollar ($)</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+<!-- Notifications -->
+<div class="flex items-center justify-between p-md active:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">notifications</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Notification Settings</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Data & Storage -->
+<div class="flex flex-col gap-sm">
+<span class="px-base font-label-lg text-label-lg text-primary uppercase tracking-wider mb-xs">Data &amp; Storage</span>
+<div class="bg-surface-container-low rounded-card overflow-hidden shadow-sm">
+<!-- Export Data -->
+<button class="w-full flex items-center justify-between p-md active:bg-surface-container-high transition-colors border-b border-outline-variant/30">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">ios_share</span>
+</div>
+<div class="flex flex-col items-start">
+<span class="font-body-lg text-body-lg text-on-surface">Export Data</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Download as CSV format</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">download</span>
+</button>
+<!-- Help & Support -->
+<div class="flex items-center justify-between p-md active:bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">help</span>
+</div>
+<span class="font-body-lg text-body-lg text-on-surface">Help &amp; Support</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">launch</span>
+</div>
+</div>
+</div>
+<!-- Danger Zone -->
+<div class="flex flex-col gap-sm">
+<span class="px-base font-label-lg text-label-lg text-error uppercase tracking-wider mb-xs">Danger Zone</span>
+<div class="bg-error-container/10 rounded-card overflow-hidden shadow-sm">
+<button class="w-full flex items-center gap-md p-md active:bg-error-container/20 transition-all text-error" id="clear-data-btn">
+<div class="w-10 h-10 rounded-xl bg-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-error-container">delete_forever</span>
+</div>
+<span class="font-body-lg text-body-lg font-semibold">Clear All Data</span>
+</button>
+</div>
+</div>
+<!-- Footer Information -->
+<div class="mt-md flex flex-col items-center gap-xs pb-lg">
+<div class="flex items-center gap-xs opacity-40">
+<img alt="PocketFlow Mini" class="h-4 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU6bGPK_CPny74sKD0HQpTRWnUkhrOHvNeb6h5Wm1q_V18Yz50J-0BTBGT_iHxrMHOxSjta78tfzqYQNJZGzkJnLBy-WX_y2f3kvUgla1U5q9sOzjQtVWCqf-p5nIqGRCHt4GDONFpQEjd_qzVZ1emTDWPSnsYNVFeyDrHf7kJba2y2mDAGG8zJQbwQyCnjjHAmV6mNxlhyOp7hd-0f8bd91mZzWI407OYeVi6uQKYIsSnLl2l6NU_Sg"/>
+<span class="font-label-md text-label-md text-on-surface-variant">PocketFlow</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant opacity-60">Version 1.0.0</span>
+</div>
+</div>
+<script>
+    // Subtle interactivity for the settings screen
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.getElementById('dark-mode-toggle');
+        const clearBtn = document.getElementById('clear-data-btn');
+
+        // Dark mode simulation (visual only for this demo)
+        toggle.addEventListener('change', (e) => {
+            const label = e.target.closest('label');
+            if (e.target.checked) {
+                console.log('Dark mode requested');
+                // Normally we would toggle a class on <html>
+            }
+        });
+
+        // Clear data confirmation micro-interaction
+        clearBtn.addEventListener('click', () => {
+            if (confirm('Are you sure you want to permanently clear all data? This cannot be undone.')) {
+                clearBtn.innerHTML = `
+                    <div class="w-10 h-10 rounded-xl bg-error flex items-center justify-center animate-spin">
+                        <span class="material-symbols-outlined text-white">sync</span>
+                    </div>
+                    <span class="font-body-lg text-body-lg font-semibold">Clearing...</span>
+                `;
+                setTimeout(() => {
+                    location.reload();
+                }, 1500);
+            }
+        });
+
+        // Add haptic feedback simulation for list items
+        document.querySelectorAll('.active\\:bg-surface-container-high').forEach(item => {
+            item.addEventListener('touchstart', () => {
+                item.style.transform = 'scale(0.98)';
+                item.style.transition = 'transform 0.1s ease';
+            });
+            item.addEventListener('touchend', () => {
+                item.style.transform = 'scale(1)';
+            });
+        });
+    });
+</script></main><nav class="fixed bottom-0 w-full z-50 bg-surface/80 backdrop-blur-xl pb-safe shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-bold"><div class="flex justify-around items-center h-16 px-4"><a class="flex flex-col items-center justify-center gap-1 w-16 text-on-surface-variant hover:text-primary transition-colors" data-path="home" href="#"><span class="material-symbols-outlined">home</span><span class="font-label-md text-label-md">Home</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 text-on-surface-variant hover:text-primary transition-colors" data-path="analytics" href="#"><span class="material-symbols-outlined">insights</span><span class="font-label-md text-label-md">Analytics</span></a><a class="flex flex-col items-center justify-center gap-1 w-16 text-on-surface-variant hover:text-primary transition-colors" data-path="budgets" href="#"><span class="material-symbols-outlined">account_balance_wallet</span><span class="font-label-md text-label-md">Budgets</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-1 w-16 transition-colors text-primary font-bold" data-path="settings" href="#"><span class="material-symbols-outlined">settings</span><span class="font-label-md text-label-md">Settings</span></a></div></nav></body></html>

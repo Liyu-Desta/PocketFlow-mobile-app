@@ -1,0 +1,136 @@
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-fixed": "#341100", "on-background": "#111c2d", "on-surface": "#111c2d", "outline-variant": "#c7c4d8", "secondary-fixed": "#6ffbbe", "on-primary-fixed-variant": "#3323cc", "on-secondary-fixed-variant": "#005236", "inverse-primary": "#c3c0ff", "outline": "#777587", "on-primary-container": "#dad7ff", "primary-fixed": "#e2dfff", "on-primary": "#ffffff", "on-secondary-container": "#00714d", "secondary-fixed-dim": "#4edea3", "on-secondary-fixed": "#002113", "primary-container": "#4f46e5", "on-primary-fixed": "#0f0069", "tertiary-container": "#a04500", "surface-container-lowest": "#ffffff", "primary-fixed-dim": "#c3c0ff", "surface-variant": "#d8e3fb", "tertiary-fixed-dim": "#ffb690", "on-secondary": "#ffffff", "inverse-on-surface": "#ecf1ff", "tertiary-fixed": "#ffdbca", "tertiary": "#7b3300", "secondary": "#006c49", "on-tertiary-fixed-variant": "#783200", "surface-bright": "#f9f9ff", "on-error-container": "#93000a", "surface-container-high": "#dee8ff", "primary": "#3525cd", "surface-container-highest": "#d8e3fb", "inverse-surface": "#263143", "background": "#f9f9ff", "on-surface-variant": "#464555", "secondary-container": "#6cf8bb", "error": "#ba1a1a", "surface-container-low": "#f0f3ff", "surface": "#f9f9ff", "on-tertiary-container": "#ffd2bd", "on-error": "#ffffff", "surface-container": "#e7eeff", "surface-tint": "#4d44e3" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px", "card": "20px" }, "spacing": { "lg": "24px", "xs": "4px", "base": "4px", "md": "16px", "xl": "32px", "container-padding": "20px", "sm": "8px", "gutter": "16px" }, "fontFamily": { "display-lg": ["Inter"], "title-lg": ["Inter"], "headline-lg-mobile": ["Inter"], "label-lg": ["Inter"], "headline-lg": ["Inter"], "label-md": ["Inter"], "body-lg": ["Inter"], "body-md": ["Inter"] } } } }</script><style>@layer base { body { -webkit-tap-highlight-color: transparent; } .pt-safe { padding-top: env(safe-area-inset-top); } .pb-safe { padding-bottom: env(safe-area-inset-bottom); } }</style></head><body class="bg-background font-body-md text-on-background"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-container-padding flex items-center gap-md"><button class="w-10 h-10 flex items-center justify-center -ml-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors" onclick="history.back()"><span class="material-symbols-outlined">arrow_back</span></button><div class="flex items-center gap-sm overflow-hidden"><img alt="PocketFlow Logo" class="h-6 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU6bGPK_CPny74sKD0HQpTRWnUkhrOHvNeb6h5Wm1q_V18Yz50J-0BTBGT_iHxrMHOxSjta78tfzqYQNJZGzkJnLBy-WX_y2f3kvUgla1U5q9sOzjQtVWCqf-p5nIqGRCHt4GDONFpQEjd_qzVZ1emTDWPSnsYNVFeyDrHf7kJba2y2mDAGG8zJQbwQyCnjjHAmV6mNxlhyOp7hd-0f8bd91mZzWI407OYeVi6uQKYIsSnLl2l6NU_Sg"/><h1 class="font-title-lg text-title-lg text-on-surface truncate">Add Transaction</h1></div></div></header><main class="relative min-h-screen pt-16 px-container-padding pb-xl bg-surface"><div class="flex flex-col w-full">
+<!-- Interactive Amount Header -->
+<div class="flex flex-col items-center justify-center py-xl bg-gradient-to-b from-primary/5 to-transparent rounded-b-[40px] mb-lg">
+<div class="flex flex-col items-center gap-xs">
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-widest">Enter Amount</span>
+<div class="relative flex items-baseline">
+<span class="font-display-lg text-display-lg text-primary mr-1">$</span>
+<input autofocus="" class="bg-transparent font-display-lg text-display-lg text-on-surface outline-none w-48 text-center placeholder:text-surface-variant transition-all focus:scale-105" id="amountInput" placeholder="0.00" step="0.01" type="number"/>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-lg px-base">
+<!-- Transaction Type Toggle -->
+<div class="flex p-1 bg-surface-container-low rounded-full">
+<button class="flex-1 py-3 px-md rounded-full font-label-lg text-label-lg transition-all flex items-center justify-center gap-sm bg-primary text-on-primary shadow-md" id="expenseBtn" onclick="toggleType('expense')">
+<span class="material-symbols-outlined text-[18px]">outbound</span>
+        Expense
+      </button>
+<button class="flex-1 py-3 px-md rounded-full font-label-lg text-label-lg transition-all flex items-center justify-center gap-sm text-on-surface-variant" id="incomeBtn" onclick="toggleType('income')">
+<span class="material-symbols-outlined text-[18px]">transit_enterexit</span>
+        Income
+      </button>
+</div>
+<!-- Main Form -->
+<div class="flex flex-col gap-md">
+<!-- Title Input -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-lg text-label-lg text-on-surface-variant ml-2">Description</label>
+<div class="flex items-center gap-md p-md bg-surface-container rounded-card transition-shadow focus-within:shadow-sm focus-within:bg-surface-bright">
+<span class="material-symbols-outlined text-primary">edit_note</span>
+<input class="bg-transparent w-full outline-none font-body-lg text-body-lg text-on-surface placeholder:text-outline-variant" placeholder="e.g. Organic Grocery Run" type="text"/>
+</div>
+</div>
+<!-- Category Selection -->
+<div class="flex flex-col gap-sm">
+<div class="flex justify-between items-center px-2">
+<label class="font-label-lg text-label-lg text-on-surface-variant">Category</label>
+<button class="text-primary font-label-lg text-label-lg">See All</button>
+</div>
+<div class="grid grid-cols-4 gap-sm">
+<!-- Category Chips -->
+<button class="category-chip group flex flex-col items-center gap-xs p-sm rounded-xl bg-surface-container-low border-2 border-transparent transition-all hover:bg-secondary-container/30 active:scale-95" onclick="selectCategory(this)">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center transition-colors group-[.selected]:bg-primary group-[.selected]:text-on-primary">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Food</span>
+</button>
+<button class="category-chip group flex flex-col items-center gap-xs p-sm rounded-xl bg-surface-container-low border-2 border-transparent transition-all hover:bg-secondary-container/30 active:scale-95" onclick="selectCategory(this)">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center transition-colors group-[.selected]:bg-primary group-[.selected]:text-on-primary">
+<span class="material-symbols-outlined">shopping_bag</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Shop</span>
+</button>
+<button class="category-chip group flex flex-col items-center gap-xs p-sm rounded-xl bg-surface-container-low border-2 border-transparent transition-all hover:bg-secondary-container/30 active:scale-95" onclick="selectCategory(this)">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center transition-colors group-[.selected]:bg-primary group-[.selected]:text-on-primary">
+<span class="material-symbols-outlined">directions_car</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Travel</span>
+</button>
+<button class="category-chip group flex flex-col items-center gap-xs p-sm rounded-xl bg-surface-container-low border-2 border-transparent transition-all hover:bg-secondary-container/30 active:scale-95" onclick="selectCategory(this)">
+<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center transition-colors group-[.selected]:bg-primary group-[.selected]:text-on-primary">
+<span class="material-symbols-outlined">more_horiz</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Other</span>
+</button>
+</div>
+</div>
+<!-- Date & Notes Row -->
+<div class="grid grid-cols-2 gap-md">
+<div class="flex flex-col gap-xs">
+<label class="font-label-lg text-label-lg text-on-surface-variant ml-2">Date</label>
+<div class="flex items-center gap-sm p-md bg-surface-container rounded-card">
+<span class="material-symbols-outlined text-primary text-[20px]">calendar_today</span>
+<input class="bg-transparent w-full outline-none font-body-md text-body-md text-on-surface appearance-none" type="date" value="2023-10-27"/>
+</div>
+</div>
+<div class="flex flex-col gap-xs">
+<label class="font-label-lg text-label-lg text-on-surface-variant ml-2">Note</label>
+<div class="flex items-center gap-sm p-md bg-surface-container rounded-card">
+<span class="material-symbols-outlined text-primary text-[20px]">sticky_note_2</span>
+<input class="bg-transparent w-full outline-none font-body-md text-body-md text-on-surface" placeholder="Optional" type="text"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Receipt Upload Placeholder -->
+<div class="mt-base flex flex-col gap-sm">
+<div class="w-full h-24 bg-surface-container border-2 border-dashed border-outline-variant rounded-card flex flex-col items-center justify-center gap-xs group active:bg-surface-container-high transition-colors overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-outline">add_a_photo</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Scan Receipt (AI Auto-fill)</span>
+</div>
+</div>
+<!-- Action Button -->
+<button class="mt-lg w-full bg-primary text-on-primary py-4 rounded-full font-title-lg text-title-lg shadow-xl active:scale-95 active:shadow-md transition-all flex items-center justify-center gap-md">
+<span class="material-symbols-outlined">check_circle</span>
+      Save Transaction
+    </button>
+</div>
+<script>
+    function toggleType(type) {
+      const expenseBtn = document.getElementById('expenseBtn');
+      const incomeBtn = document.getElementById('incomeBtn');
+      const amountInput = document.getElementById('amountInput');
+      
+      if (type === 'expense') {
+        expenseBtn.className = 'flex-1 py-3 px-md rounded-full font-label-lg text-label-lg transition-all flex items-center justify-center gap-sm bg-primary text-on-primary shadow-md';
+        incomeBtn.className = 'flex-1 py-3 px-md rounded-full font-label-lg text-label-lg transition-all flex items-center justify-center gap-sm text-on-surface-variant';
+        amountInput.classList.replace('text-secondary', 'text-on-surface');
+      } else {
+        incomeBtn.className = 'flex-1 py-3 px-md rounded-full font-label-lg text-label-lg transition-all flex items-center justify-center gap-sm bg-secondary text-on-secondary shadow-md';
+        expenseBtn.className = 'flex-1 py-3 px-md rounded-full font-label-lg text-label-lg transition-all flex items-center justify-center gap-sm text-on-surface-variant';
+        amountInput.classList.replace('text-on-surface', 'text-secondary');
+      }
+    }
+
+    function selectCategory(el) {
+      document.querySelectorAll('.category-chip').forEach(chip => {
+        chip.classList.remove('selected', 'bg-primary-container/20');
+      });
+      el.classList.add('selected', 'bg-primary-container/20');
+      
+      // Haptic-like feedback animation
+      el.style.transform = 'scale(0.9)';
+      setTimeout(() => el.style.transform = 'scale(1)', 100);
+    }
+
+    // Auto-expand input width
+    const amountInput = document.getElementById('amountInput');
+    amountInput.addEventListener('input', function() {
+      const len = this.value.length || 4;
+      this.style.width = (len * 22) + 'px';
+    });
+  </script>
+</div></main></body></html>
