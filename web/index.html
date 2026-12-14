@@ -32,7 +32,12 @@
   <title>PocketFlow - personal money tracker</title>
   <link rel="manifest" href="manifest.json">
 </head>
-<body>
+<body style="margin:0;background:#F9F9FF">
+  <!-- Shown until the app has loaded; Flutter draws on top of it. -->
+  <div id="loading" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:system-ui,sans-serif;color:#464555">
+    <img src="icons/Icon-192.png" alt="" width="72" height="72" style="border-radius:16px">
+    <div>Loading PocketFlow&hellip;</div>
+  </div>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
