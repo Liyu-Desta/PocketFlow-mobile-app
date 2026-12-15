@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -27,6 +27,47 @@ jobs:
       - run: flutter pub get
       - run: flutter test
       - run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
+
+      # Publish the build (without the CanvasKit engine, which loads from
+      # Google's servers) to the web-build branch, so jsDelivr can serve it.
+      - name: Publish the build for jsDelivr
+        id: cdn
+        run: |
+          mkdir -p "$RUNNER_TEMP/site"
+          rsync -a --exclude canvaskit build/web/ "$RUNNER_TEMP/site/"
+          cd "$RUNNER_TEMP/site"
+          git init -q -b web-build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Web build of ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" web-build
+          echo "url=https://cdn.jsdelivr.net/gh/${GITHUB_REPOSITORY}@$(git rev-parse HEAD)/" >> "$GITHUB_OUTPUT"
+
+      # Earlier versions registered Flutter's offline service worker. Replace it
+      # with one that clears its cache and removes itself, so returning visitors
+      # get the new version.
+      - name: Retire the old service worker
+        run: |
+          cat > build/web/flutter_service_worker.js <<'JS'
+          self.addEventListener('install', () => self.skipWaiting());
+          self.addEventListener('activate', (event) => {
+            event.waitUntil((async () => {
+              for (const key of await caches.keys()) await caches.delete(key);
+              await self.registration.unregister();
+            })());
+          });
+          JS
+
+      - name: Point the page at jsDelivr
+        run: |
+          sed -i "s#__ASSET_CDN__#${{ steps.cdn.outputs.url }}#" build/web/flutter_bootstrap.js
+          grep -q "cdn.jsdelivr.net" build/web/flutter_bootstrap.js
+          # Ask jsDelivr to fetch the files now, so the first visitor does not wait.
+          for f in main.dart.js assets/AssetManifest.bin.json assets/FontManifest.json assets/fonts/MaterialIcons-Regular.otf; do
+            curl -sf -o /dev/null "${{ steps.cdn.outputs.url }}$f" || curl -sf -o /dev/null "${{ steps.cdn.outputs.url }}$f"
+          done
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
