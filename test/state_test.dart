@@ -86,4 +86,27 @@ void main() {
     const g = SavingsGoal(id: 'g', name: 'Laptop', target: 100, saved: 150);
     expect(SavingsGoal.fromJson(g.toJson()).progress, 1, reason: 'progress is capped at 100%');
   });
+
+  test('the user sets their balance; income and spending are added to it', () async {
+    final store = MemoryStore();
+    final c = makeContainer(store: store);
+    expect(c.read(totalBalanceProvider), 0, reason: 'a new user starts at 0');
+
+    await c.read(dataActionsProvider).setBalance(5000);
+    expect(c.read(totalBalanceProvider), 5000);
+
+    await c.read(transactionsProvider.notifier).save(tx('a', 1200, type: TxType.income, category: 'salary'));
+    await c.read(transactionsProvider.notifier).save(tx('b', 200));
+    expect(c.read(totalBalanceProvider), 6000);
+
+    await c.read(dataActionsProvider).setBalance(5500);
+    expect(c.read(totalBalanceProvider), 5500, reason: 'setting it again keeps the transactions');
+    expect(c.read(transactionsProvider), hasLength(2));
+
+    final restarted = makeContainer(store: store);
+    expect(restarted.read(totalBalanceProvider), 5500, reason: 'it is saved');
+
+    await restarted.read(dataActionsProvider).clearAll();
+    expect(restarted.read(totalBalanceProvider), 0, reason: 'clear all starts again from 0');
+  });
 }

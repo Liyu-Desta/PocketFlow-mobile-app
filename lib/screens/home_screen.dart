@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../logic/finance.dart';
@@ -20,6 +21,7 @@ class HomeScreen extends ConsumerWidget {
     final name = ref.watch(settingsProvider.select((s) => s.name));
     final currency = ref.watch(currencyProvider);
     final now = ref.watch(clockProvider)();
+    final total = ref.watch(totalBalanceProvider);
     final month = monthTotals(txs, now);
     final change = weeklySpendingChange(txs, now);
     final theme = Theme.of(context);
@@ -47,7 +49,12 @@ class HomeScreen extends ConsumerWidget {
             style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w600),
           ),
           const SizedBox(height: 20),
-          _BalanceCard(balance: balance(txs), currencyLabel: currency.code, text: money(balance(txs), currency)),
+          _BalanceCard(
+            currencyLabel: currency.code,
+            text: money(total, currency),
+            showHint: total == 0 && txs.isEmpty,
+            onEdit: () => _editBalance(context, ref, total),
+          ),
           const SizedBox(height: 12),
           Row(
             children: [
@@ -94,14 +101,23 @@ class HomeScreen extends ConsumerWidget {
       ),
     );
   }
+
+  Future<void> _editBalance(BuildContext context, WidgetRef ref, double current) async {
+    final amount = await showDialog<double>(
+      context: context,
+      builder: (_) => _BalanceDialog(initial: current),
+    );
+    if (amount != null) await ref.read(dataActionsProvider).setBalance(amount);
+  }
 }
 
 class _BalanceCard extends StatelessWidget {
-  const _BalanceCard({required this.balance, required this.currencyLabel, required this.text});
+  const _BalanceCard({required this.currencyLabel, required this.text, required this.showHint, required this.onEdit});
 
-  final double balance;
   final String currencyLabel;
   final String text;
+  final bool showHint;
+  final VoidCallback onEdit;
 
   @override
   Widget build(BuildContext context) {
@@ -132,6 +148,13 @@ class _BalanceCard extends StatelessWidget {
                 decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(20)),
                 child: Text(currencyLabel, style: const TextStyle(color: Colors.white)),
               ),
+              const SizedBox(width: 4),
+              IconButton(
+                key: const Key('editBalance'),
+                tooltip: 'Set your balance',
+                onPressed: onEdit,
+                icon: const Icon(Icons.edit_outlined, color: Colors.white),
+              ),
             ],
           ),
           const SizedBox(height: 26),
@@ -145,8 +168,74 @@ class _BalanceCard extends StatelessWidget {
               style: const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.w700),
             ),
           ),
+          if (showHint) ...[
+            const SizedBox(height: 6),
+            Text(
+              'Tap the pencil to enter the money you have now.',
+              style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 13),
+            ),
+          ],
         ],
       ),
+    );
+  }
+}
+
+class _BalanceDialog extends StatefulWidget {
+  const _BalanceDialog({required this.initial});
+
+  final double initial;
+
+  @override
+  State<_BalanceDialog> createState() => _BalanceDialogState();
+}
+
+class _BalanceDialogState extends State<_BalanceDialog> {
+  late final _controller = TextEditingController(
+    text: widget.initial == 0 ? '' : widget.initial.toStringAsFixed(2).replaceAll(RegExp(r'\.00$'), ''),
+  );
+  String? _error;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    final value = parseAmount(_controller.text.isEmpty ? '0' : _controller.text);
+    if (value == null) {
+      setState(() => _error = 'Enter a number, for example 5000');
+      return;
+    }
+    Navigator.pop(context, value);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Your balance'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('How much money do you have now? Your income and spending will be added to this.'),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('balanceField'),
+            controller: _controller,
+            autofocus: true,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+            inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,-]'))],
+            decoration: InputDecoration(hintText: '0.00', errorText: _error),
+            onSubmitted: (_) => _save(),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+        TextButton(key: const Key('saveBalance'), onPressed: _save, child: const Text('Save')),
+      ],
     );
   }
 }

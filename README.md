@@ -6,7 +6,7 @@ A simple, private money tracker built with Flutter. Record income and expenses, 
 track saving goals and see where your money goes. Everything is stored on the device: there is no account, no server
 and no tracking.
 
-**[Try the web demo](https://liyu-desta.github.io/PocketFlow-mobile-app/?demo)** (opens with example data) ·
+**[Open the web app](https://liyu-desta.github.io/PocketFlow-mobile-app/)** (starts empty; tap "Load example data" to look around) ·
 **[Download the Android APK](https://github.com/Liyu-Desta/PocketFlow-mobile-app/releases/latest)**
 
 | Home | Analytics | Budgets | Add transaction |
@@ -17,7 +17,8 @@ and no tracking.
 
 - **Transactions:** add, edit and delete income and expenses with a category, date and note. Search and filter the
   full history; swipe to delete, with undo.
-- **Home:** total balance, this month's income and spending, a saving goal and a weekly spending comparison.
+- **Home:** total balance (starts at 0; tap the pencil to enter the money you have now, which is not counted as
+  income), this month's income and spending, a saving goal and a weekly spending comparison.
 - **Budgets:** a monthly limit per category. Each one shows "On track", "Almost there" (from 75%) or "Limit reached",
   plus how much is left for the rest of the month.
 - **Saving goals:** a target amount and how much is saved so far.
