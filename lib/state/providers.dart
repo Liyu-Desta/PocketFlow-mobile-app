@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/local_store.dart';
 import '../logic/sample_data.dart';
+import '../logic/finance.dart';
 import '../models/app_settings.dart';
 import '../models/budget.dart';
 import '../models/savings_goal.dart';
@@ -120,11 +121,18 @@ class SettingsNotifier extends Notifier<AppSettings> {
   Future<void> setName(String name) => update(state.copyWith(name: name.trim()));
   Future<void> setCurrency(String code) => update(state.copyWith(currency: code));
   Future<void> setThemeMode(ThemeMode mode) => update(state.copyWith(themeMode: mode));
+  Future<void> setOpeningBalance(double value) => update(state.copyWith(openingBalance: value));
 }
 
 final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(SettingsNotifier.new);
 
 final currencyProvider = Provider<Currency>((ref) => currencyByCode(ref.watch(settingsProvider).currency));
+
+/// The user's total balance: the money they had before, plus all income,
+/// minus all expenses.
+final totalBalanceProvider = Provider<double>(
+  (ref) => ref.watch(settingsProvider.select((s) => s.openingBalance)) + balance(ref.watch(transactionsProvider)),
+);
 
 /// Data actions that touch several lists at once.
 class DataActions {
@@ -138,7 +146,13 @@ class DataActions {
     await ref.read(goalsProvider.notifier).replaceAll(sampleGoals);
   }
 
+  /// Sets the total balance to [amount] (the money the user has now), keeping
+  /// all transactions as they are.
+  Future<void> setBalance(double amount) =>
+      ref.read(settingsProvider.notifier).setOpeningBalance(amount - balance(ref.read(transactionsProvider)));
+
   Future<void> clearAll() async {
+    await ref.read(settingsProvider.notifier).setOpeningBalance(0);
     await ref.read(transactionsProvider.notifier).replaceAll(const []);
     await ref.read(budgetsProvider.notifier).replaceAll(const []);
     await ref.read(goalsProvider.notifier).replaceAll(const []);

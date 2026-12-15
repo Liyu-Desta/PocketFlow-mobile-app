@@ -135,4 +135,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Good morning, Liya'), findsOneWidget);
   });
+
+  testWidgets('the user enters the money they have from the balance card', (tester) async {
+    final store = MemoryStore();
+    await pumpApp(tester, store);
+    expect(find.text('Tap the pencil to enter the money you have now.'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('editBalance')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('balanceField')), '7,500');
+    await tester.tap(find.byKey(const Key('saveBalance')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Br 7,500.00'), findsOneWidget);
+    expect(find.text('Br 0.00'), findsNWidgets(2), reason: 'it is not counted as income or spending');
+    expect(find.text('Tap the pencil to enter the money you have now.'), findsNothing);
+  });
 }
