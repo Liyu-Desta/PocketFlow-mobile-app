@@ -8,7 +8,7 @@ import '../state/providers.dart';
 import '../utils/file_saver.dart';
 import '../widgets/common.dart';
 
-const appVersion = '1.0.0';
+const appVersion = '1.1.1';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
