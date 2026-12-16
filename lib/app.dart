@@ -36,18 +36,46 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   int _tab = 0;
 
-  static const _pages = [HomeScreen(), AnalyticsScreen(), BudgetsScreen(), SettingsScreen()];
+  static const _destinations = [
+    (icon: Icons.home_outlined, selected: Icons.home, label: 'Home'),
+    (icon: Icons.insights_outlined, selected: Icons.insights, label: 'Analytics'),
+    (icon: Icons.account_balance_wallet_outlined, selected: Icons.account_balance_wallet, label: 'Budgets'),
+    (icon: Icons.settings_outlined, selected: Icons.settings, label: 'Settings'),
+  ];
+
+  /// Screens wider than this (a tablet or a computer) get a side menu and
+  /// wider pages instead of the phone layout.
+  static const wideBreakpoint = 840.0;
+
+  void _select(int i) => setState(() => _tab = i);
+
+  Widget _pages({required bool wide}) {
+    // Home uses the extra room for two columns; the other pages stay at a
+    // comfortable reading width.
+    Widget page(Widget child, double maxWidth) => Center(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: maxWidth),
+        child: child,
+      ),
+    );
+    return IndexedStack(
+      index: _tab,
+      children: [
+        page(const HomeScreen(), wide ? 1100 : 560),
+        page(const AnalyticsScreen(), wide ? 760 : 560),
+        page(const BudgetsScreen(), wide ? 760 : 560),
+        page(const SettingsScreen(), wide ? 760 : 560),
+      ],
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
+    final width = MediaQuery.sizeOf(context).width;
+    if (width >= wideBreakpoint) return _wideLayout(context, extended: width >= 1200);
+
     return Scaffold(
-      body: Center(
-        // Keep a phone-like width when the web version is opened on a wide screen.
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 560),
-          child: IndexedStack(index: _tab, children: _pages),
-        ),
-      ),
+      body: _pages(wide: false),
       floatingActionButton: _tab == 3
           ? null
           : FloatingActionButton(
@@ -57,16 +85,51 @@ class _AppShellState extends State<AppShell> {
             ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-          NavigationDestination(icon: Icon(Icons.insights_outlined), selectedIcon: Icon(Icons.insights), label: 'Analytics'),
-          NavigationDestination(
-            icon: Icon(Icons.account_balance_wallet_outlined),
-            selectedIcon: Icon(Icons.account_balance_wallet),
-            label: 'Budgets',
+        onDestinationSelected: _select,
+        destinations: [
+          for (final d in _destinations)
+            NavigationDestination(icon: Icon(d.icon), selectedIcon: Icon(d.selected), label: d.label),
+        ],
+      ),
+    );
+  }
+
+  /// Tablet and computer layout: a menu on the left with the add button at
+  /// the top, and the page next to it.
+  Widget _wideLayout(BuildContext context, {required bool extended}) {
+    return Scaffold(
+      body: Row(
+        children: [
+          NavigationRail(
+            extended: extended,
+            minExtendedWidth: 220,
+            selectedIndex: _tab,
+            onDestinationSelected: _select,
+            labelType: extended ? NavigationRailLabelType.none : NavigationRailLabelType.all,
+            leading: Padding(
+              padding: const EdgeInsets.only(top: 12, bottom: 20),
+              child: extended
+                  ? FloatingActionButton.extended(
+                      tooltip: 'Add transaction',
+                      elevation: 0,
+                      onPressed: () => openTransactionEditor(context),
+                      icon: const Icon(Icons.add),
+                      label: const Text('Add transaction'),
+                    )
+                  : FloatingActionButton(
+                      tooltip: 'Add transaction',
+                      elevation: 0,
+                      onPressed: () => openTransactionEditor(context),
+                      child: const Icon(Icons.add),
+                    ),
+            ),
+            destinations: [
+              for (final d in _destinations)
+                NavigationRailDestination(icon: Icon(d.icon), selectedIcon: Icon(d.selected), label: Text(d.label)),
+            ],
           ),
-          NavigationDestination(icon: Icon(Icons.settings_outlined), selectedIcon: Icon(Icons.settings), label: 'Settings'),
+          const VerticalDivider(width: 1),
+          Expanded(child: _pages(wide: true)),
         ],
       ),
     );

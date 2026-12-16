@@ -36,68 +36,108 @@ class HomeScreen extends ConsumerWidget {
           ],
         ),
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 100),
-        children: [
-          Text(
-            'WELCOME BACK',
-            style: theme.textTheme.labelMedium?.copyWith(letterSpacing: 1.2, color: theme.colorScheme.onSurfaceVariant),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            name.isEmpty ? greeting(now) : '${greeting(now)}, $name',
-            style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w600),
-          ),
-          const SizedBox(height: 20),
-          _BalanceCard(
-            currencyLabel: currency.code,
-            text: money(total, currency),
-            showHint: total == 0 && txs.isEmpty,
-            onEdit: () => _editBalance(context, ref, total),
-          ),
-          const SizedBox(height: 12),
-          Row(
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final header = [
+            Text(
+              'WELCOME BACK',
+              style: theme.textTheme.labelMedium?.copyWith(letterSpacing: 1.2, color: theme.colorScheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              name.isEmpty ? greeting(now) : '${greeting(now)}, $name',
+              style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 20),
+          ];
+          final summary = [
+            _BalanceCard(
+              currencyLabel: currency.code,
+              text: money(total, currency),
+              showHint: total == 0 && txs.isEmpty,
+              onEdit: () => _editBalance(context, ref, total),
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Expanded(
+                  child: _StatCard(
+                    label: 'Income this month',
+                    value: money(month.income, currency),
+                    icon: Icons.trending_up,
+                    color: incomeColor(context),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _StatCard(
+                    label: 'Spent this month',
+                    value: money(month.expense, currency),
+                    icon: Icons.trending_down,
+                    color: theme.colorScheme.error,
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            _GoalCard(goals: goals),
+          ];
+          final weekly = [
+            if (change != null) ...[const SizedBox(height: 14), _WeeklyCard(change: change)],
+          ];
+          // On a wide screen, recent transactions sit next to the balance, so
+          // there is room to show more of them.
+          final wide = constraints.maxWidth >= 760;
+          final recent = [
+            SectionHeader(
+              'Recent transactions',
+              action: txs.isEmpty ? null : 'View all',
+              onAction: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TransactionsScreen())),
+            ),
+            if (txs.isEmpty)
+              EmptyState(
+                icon: Icons.receipt_long,
+                title: 'No transactions yet',
+                message: 'Tap + to add your first income or expense, or load example data to look around.',
+                action: OutlinedButton(
+                  onPressed: () => ref.read(dataActionsProvider).loadSampleData(),
+                  child: const Text('Load example data'),
+                ),
+              )
+            else
+              for (final t in txs.take(wide ? 8 : 5))
+                Padding(padding: const EdgeInsets.only(bottom: 10), child: TransactionTile(t)),
+          ];
+
+          if (!wide) {
+            return ListView(
+              padding: const EdgeInsets.fromLTRB(20, 4, 20, 100),
+              children: [...header, ...summary, ...recent, ...weekly],
+            );
+          }
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(32, 8, 32, 40),
             children: [
-              Expanded(
-                child: _StatCard(
-                  label: 'Income this month',
-                  value: money(month.income, currency),
-                  icon: Icons.trending_up,
-                  color: incomeColor(context),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: _StatCard(
-                  label: 'Spent this month',
-                  value: money(month.expense, currency),
-                  icon: Icons.trending_down,
-                  color: theme.colorScheme.error,
-                ),
+              ...header,
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [...summary, ...weekly]),
+                  ),
+                  const SizedBox(width: 28),
+                  Expanded(
+                    // Lines the list up with the top of the balance card.
+                    child: Transform.translate(
+                      offset: const Offset(0, -24),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: recent),
+                    ),
+                  ),
+                ],
               ),
             ],
-          ),
-          const SizedBox(height: 12),
-          _GoalCard(goals: goals),
-          SectionHeader(
-            'Recent transactions',
-            action: txs.isEmpty ? null : 'View all',
-            onAction: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const TransactionsScreen())),
-          ),
-          if (txs.isEmpty)
-            EmptyState(
-              icon: Icons.receipt_long,
-              title: 'No transactions yet',
-              message: 'Tap + to add your first income or expense, or load example data to look around.',
-              action: OutlinedButton(
-                onPressed: () => ref.read(dataActionsProvider).loadSampleData(),
-                child: const Text('Load example data'),
-              ),
-            )
-          else
-            for (final t in txs.take(5)) Padding(padding: const EdgeInsets.only(bottom: 10), child: TransactionTile(t)),
-          if (change != null) ...[const SizedBox(height: 14), _WeeklyCard(change: change)],
-        ],
+          );
+        },
       ),
     );
   }

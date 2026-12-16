@@ -151,4 +151,32 @@ void main() {
     expect(find.text('Br 0.00'), findsNWidgets(2), reason: 'it is not counted as income or spending');
     expect(find.text('Tap the pencil to enter the money you have now.'), findsNothing);
   });
+
+  testWidgets('a computer screen gets a side menu and two columns on Home', (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final store = MemoryStore();
+    await store.put(Boxes.transactions, 'a', tx('a', 120, title: 'Coffee').toJson());
+    await tester.pumpWidget(testApp(store));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.text('Add transaction'), findsOneWidget, reason: 'the add button is in the menu');
+
+    // Recent transactions are next to the balance card, not below it.
+    final balance = tester.getTopLeft(find.text('Total balance'));
+    final coffee = tester.getTopLeft(find.text('Coffee'));
+    expect(coffee.dx, greaterThan(balance.dx + 300));
+    expect(coffee.dy, lessThan(tester.getTopLeft(find.text('Income this month')).dy));
+
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('Preferences'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Add transaction'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('saveButton')), findsOneWidget);
+  });
 }
